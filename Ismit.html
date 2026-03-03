@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purbanchal University - GPA Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header h2 {
+            color: #666;
+            font-size: 1.5em;
+        }
+
+        .header h3 {
+            color: #888;
+            font-size: 1.2em;
+        }
+
+        .tab-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .tab-btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .student-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-field label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .info-field input {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .info-field input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102,126,234,0.1);
+        }
+
+        .grade-suggestion {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+
+        .grade-A { background: #28a745; color: white; }
+        .grade-A- { background: #5cb85c; color: white; }
+        .grade-B { background: #5bc0de; color: white; }
+        .grade-B- { background: #f0ad4e; color: white; }
+        .grade-C { background: #d9534f; color: white; }
+        .grade-D { background: #f0ad4e; color: white; }
+        .grade-F { background: #dc3545; color: white; }
+
+        .marks-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background: white;
+        }
+
+        .marks-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            font-weight: 600;
+        }
+
+        .marks-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .marks-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .marks-table input {
+            width: 70px;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .marks-table input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .total-row {
+            font-weight: bold;
+            background: #e3f2fd !important;
+        }
+
+        .add-subject-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .add-subject-btn:hover {
+            background: #218838;
+        }
+
+        .remove-subject {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .remove-subject:hover {
+            background: #c82333;
+        }
+
+        .calculate-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 0 auto 30px;
+            font-weight: 600;
+        }
+
+        .calculate-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .result-card.show {
+            display: block;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-header h3 {
+            font-size: 24px;
+            color: #333;
+        }
+
+        .gpa-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .gpa-value {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .gpa-label {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .message-box {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .message-box.pass {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .message-box.fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .marks-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .marks-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .grading-system {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .grading-tables {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .grade-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .grade-table th {
+            background: #667eea;
+            color: white;
+            padding: 10px;
+        }
+
+        .grade-table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .grade-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .division-info {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .print-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .print-btn:hover {
+            background: #218838;
+        }
+
+        .reset-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .reset-btn:hover {
+            background: #c82333;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #667eea;
+            color: #666;
+            font-size: 16px;
+        }
+
+        .footer strong {
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        /* Print styles */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            
+            #printArea, #printArea * {
+                visibility: visible;
+            }
+            
+            #printArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+                background: white;
+            }
+            
+            .calculate-btn,
+            .print-btn,
+            .reset-btn,
+            .grading-system,
+            .footer,
+            .student-info input,
+            .marks-table input,
+            .button-group,
+            .tab-container,
+            .add-subject-btn,
+            .remove-subject,
+            .grade-suggestion {
+                display: none !important;
+            }
+            
+            .info-field input {
+                display: none;
+            }
+            
+            .info-field::after {
+                content: attr(data-value);
+                display: block;
+                padding: 8px;
+                background: #f0f0f0;
+                border-radius: 5px;
+                margin-top: 5px;
+            }
+            
+            .marks-table th {
+                background: #667eea !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .result-card {
+                display: block !important;
+                background: #f5f7fa !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="printArea">
+        <div class="header">
+            <h1>PURBANCHAL UNIVERSITY</h1>
+            <h2>FACULTY OF ENGINEERING</h2>
+            <h3>Bachelor in Computer Engineering</h3>
+            <p>Effective from 2021 Batch</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-container">
+            <button class="tab-btn active" onclick="switchTab('semester1')">1st Semester GPA</button>
+            <button class="tab-btn" onclick="switchTab('custom')">Customizable GPA</button>
+        </div>
+
+        <!-- Semester 1 Tab -->
+        <div id="semester1" class="tab-content active">
+            <div class="student-info">
+                <div class="info-field" id="nameField1">
+                    <label>Student Name (Optional):</label>
+                    <input type="text" id="studentName1" placeholder="Enter name" onchange="updateField(this, 'nameField1')">
+                </div>
+                <div class="info-field" id="regField1">
+                    <label>Registration No. (Optional):</label>
+                    <input type="text" id="regNo1" placeholder="Enter registration number" onchange="updateField(this, 'regField1')">
+                </div>
+                <div class="info-field" id="dobField1">
+                    <label>Date of Birth (Optional):</label>
+                    <input type="date" id="dob1" onchange="updateField(this, 'dobField1')">
+                </div>
+            </div>
+
+            <!-- Grade Suggestion Box for Semester 1 -->
+            <div class="grade-suggestion" id="suggestion1">
+                💡 Marks हाल्दै जानुहोस्, Grade स्वतः देखिनेछ
+            </div>
+
+            <table class="marks-table" id="semester1Table">
+                <thead>
+                    <tr>
+                        <th>S.N.</th>
+                        <th>Course Code</th>
+                        <th>Subjects</th>
+                        <th>Credit Hrs</th>
+                        <th>Internal Theory</th>
+                        <th>Internal Practical</th>
+                        <th>Final Theory</th>
+                        <th>Final Practical</th>
+                        <th>Total</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>BSH1001</td>
+                        <td>Mathematics I</td>
+                        <td>3</td>
+                        <td><input type="number" class="internal-th" min="0" max="40" value="0"></td>
+                        <td>-</td>
+                        <td><input type="number" class="final-th" min="0" max="60" value="0"></td>
+                        <td>-</td>
+                        <td class="subject-total">0</td>
+                        <td class="subject-grade">-</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>BSH1002</td>
+                        <td>Physics</td>
+                        <td>4</td>
+                        <td><input type="number" class="internal-th" min="0" max="40" value="0"></td>
+                        <td><input type="number" class="internal-prac" min="0" max="10" value="0"></td>
+                        <td><input type="number" class="final-th" min="0" max="60" value="0"></td>
+                        <td><input type="number" class="final-prac" min="0" max="15" value="0"></td>
+                        <td class="subject-total">0</td>
+                        <td class="subject-grade">-</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>BSH1004</td>
+                        <td>English for Technical Communication</td>
+                        <td>3</td>
+                        <td><input type="number" class="internal-th" min="0" max="40" value="0"></td>
+                        <td><input type="number" class="internal-prac" min="0" max="10" value="0"></td>
+                        <td><input type="number" class="final-th" min="0" max="60" value="0"></td>
+                        <td><input type="number" class="final-prac" min="0" max="15" value="0"></td>
+                        <td class="subject-total">0</td>
+                        <td class="subject-grade">-</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>BCE1001</td>
+                        <td>Computer Programming</td>
+                        <td>3</td>
+                        <td><input type="number" class="internal-th" min="0" max="40" value="0"></td>
+                        <td><input type="number" class="internal-prac" min="0" max="30" value="0"></td>
+                        <td><input type="number" class="final-th" min="0" max="60" value="0"></td>
+                        <td><input type="number" class="final-prac" min="0" max="20" value="0"></td>
+                        <td class="subject-total">0</td>
+                        <td class="subject-grade">-</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>BCE1002</td>
+                        <td>Fundamental of Computing Technology</td>
+                        <td>3</td>
+                        <td><input type="number" class="internal-th" min="0" max="40" value="0"></td>
+                        <td><input type="number" class="internal-prac" min="0" max="15" value="0"></td>
+                        <td><input type="number" class="final-th" min="0" max="60" value="0"></td>
+                        <td><input type="number" class="final-prac" min="0" max="10" value="0"></td>
+                        <td class="subject-total">0</td>
+                        <td class="subject-grade">-</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>BME1001</td>
+                        <td>Engineering Drawing</td>
+                        <td>3</td>
+                        <td><input type="number" class="internal-th" min="0" max="60" value="0"></td>
+                        <td>-</td>
+                        <td><input type="number" class="final-th" min="0" max="40" value="0"></td>
+                        <td>-</td>
+                        <td class="subject-total">0</td>
+                        <td class="subject-grade">-</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>BME1002</td>
+                        <td>Workshop Technology</td>
+                        <td>2</td>
+                        <td><input type="number" class="internal-th" min="0" max="40" value="0"></td>
+                        <td><input type="number" class="internal-prac" min="0" max="10" value="0"></td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td class="subject-total">0</td>
+                        <td class="subject-grade">-</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="4"><strong>Total</strong></td>
+                        <td id="totalInternalTh1">0</td>
+                        <td id="totalInternalPrac1">0</td>
+                        <td id="totalFinalTh1">0</td>
+                        <td id="totalFinalPrac1">0</td>
+                        <td id="grandTotal1">0</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <button class="calculate-btn" onclick="calculateSemester1GPA()">Calculate GPA</button>
+
+            <div class="result-card" id="resultCard1">
+                <div class="result-header">
+                    <h3>Result Summary - Semester 1</h3>
+                </div>
+                
+                <div class="gpa-circle">
+                    <span class="gpa-value" id="gpaValue1">0.00</span>
+                    <span class="gpa-label">SGPA</span>
+                </div>
+
+                <div class="message-box" id="messageBox1">
+                    <!-- Message will be displayed here -->
+                </div>
+
+                <div class="marks-details">
+                    <div class="marks-item">
+                        <h4>Total Marks</h4>
+                        <p style="font-size: 24px; font-weight: bold; color: #667eea;" id="totalMarks1">0</p>
+                        <p>Out of 775</p>
+                    </div>
+                    <div class="marks-item">
+                        <h4>Percentage</h4>
+                        <p style="font-size: 24px; font-weight: bold; color: #667eea;" id="percentage1">0%</p>
+                    </div>
+                    <div class="marks-item">
+                        <h4>Division</h4>
+                        <p style="font-size: 20px; font-weight: bold; color: #667eea;" id="division1">-</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customizable GPA Tab -->
+        <div id="custom" class="tab-content">
+            <div class="student-info">
+                <div class="info-field" id="nameField2">
+                    <label>Student Name (Optional):</label>
+                    <input type="text" id="studentName2" placeholder="Enter name" onchange="updateField(this, 'nameField2')">
+                </div>
+                <div class="info-field" id="regField2">
+                    <label>Registration No. (Optional):</label>
+                    <input type="text" id="regNo2" placeholder="Enter registration number" onchange="updateField(this, 'regField2')">
+                </div>
+                <div class="info-field" id="semesterField">
+                    <label>Semester/Session (Optional):</label>
+                    <input type="text" id="semesterName" placeholder="e.g., 2nd Semester, 2024" onchange="updateField(this, 'semesterField')">
+                </div>
+            </div>
+
+            <!-- Grade Suggestion Box for Custom -->
+            <div class="grade-suggestion" id="suggestion2">
+                💡 Marks हाल्दै जानुहोस्, Grade स्वतः देखिनेछ
+            </div>
+
+            <button class="add-subject-btn" onclick="addSubject()">+ Add New Subject</button>
+
+            <table class="marks-table" id="customTable">
+                <thead>
+                    <tr>
+                        <th>S.N.</th>
+                        <th>Subject Name</th>
+                        <th>Credit Hrs</th>
+                        <th>Internal Marks</th>
+                        <th>Final Marks</th>
+                        <th>Total</th>
+                        <th>Grade</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="customTableBody">
+                    <tr>
+                        <td>1</td>
+                        <td><input type="text" value="Subject 1" style="width: 120px;"></td>
+                        <td><input type="number" class="credit" min="0" max="5" value="3" style="width: 60px;"></td>
+                        <td><input type="number" class="internal-marks" min="0" max="100" value="0" style="width: 70px;"></td>
+                        <td><input type="number" class="final-marks" min="0" max="100" value="0" style="width: 70px;"></td>
+                        <td class="subject-total">0</td>
+                        <td class="subject-grade">-</td>
+                        <td><button class="remove-subject" onclick="removeSubject(this)">Remove</button></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><input type="text" value="Subject 2" style="width: 120px;"></td>
+                        <td><input type="number" class="credit" min="0" max="5" value="3" style="width: 60px;"></td>
+                        <td><input type="number" class="internal-marks" min="0" max="100" value="0" style="width: 70px;"></td>
+                        <td><input type="number" class="final-marks" min="0" max="100" value="0" style="width: 70px;"></td>
+                        <td class="subject-total">0</td>
+                        <td class="subject-grade">-</td>
+                        <td><button class="remove-subject" onclick="removeSubject(this)">Remove</button></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <button class="calculate-btn" onclick="calculateCustomGPA()">Calculate GPA</button>
+
+            <div class="result-card" id="resultCard2">
+                <div class="result-header">
+                    <h3>Result Summary - Custom GPA</h3>
+                </div>
+                
+                <div class="gpa-circle">
+                    <span class="gpa-value" id="gpaValue2">0.00</span>
+                    <span class="gpa-label">GPA</span>
+                </div>
+
+                <div class="message-box" id="messageBox2">
+                    <!-- Message will be displayed here -->
+                </div>
+
+                <div class="marks-details">
+                    <div class="marks-item">
+                        <h4>Total Marks</h4>
+                        <p style="font-size: 24px; font-weight: bold; color: #667eea;" id="totalMarks2">0</p>
+                    </div>
+                    <div class="marks-item">
+                        <h4>Percentage</h4>
+                        <p style="font-size: 24px; font-weight: bold; color: #667eea;" id="percentage2">0%</p>
+                    </div>
+                    <div class="marks-item">
+                        <h4>Division</h4>
+                        <p style="font-size: 20px; font-weight: bold; color: #667eea;" id="division2">-</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grading System Information -->
+        <div class="grading-system">
+            <h3>📚 Purbanchal University Grading System</h3>
+            <div class="grading-tables">
+                <div>
+                    <h4 style="text-align: center; margin-bottom: 10px;">Letter Grading System</h4>
+                    <table class="grade-table">
+                        <thead>
+                            <tr>
+                                <th>Equivalent Marks</th>
+                                <th>Letter Grade</th>
+                                <th>Grade Value</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>90 and Above</td><td>A+</td><td>4.00</td><td>Excellent</td></tr>
+                            <tr><td>80 and Below 90</td><td>A</td><td>3.75</td><td>Very Good</td></tr>
+                            <tr><td>70 and Below 80</td><td>B+</td><td>3.50</td><td>Good</td></tr>
+                            <tr><td>60 and Below 70</td><td>B</td><td>3.00</td><td>Satisfactory</td></tr>
+                            <tr><td>50 and Below 60</td><td>C+</td><td>2.50</td><td>Average</td></tr>
+                            <tr><td>40 and Below 50</td><td>D</td><td>1.75</td><td>Pass</td></tr>
+                            <tr><td>Below 40</td><td>F</td><td>0.00</td><td>Fail</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div>
+                    <h4 style="text-align: center; margin-bottom: 10px;">CGPA Division Criteria</h4>
+                    <table class="grade-table">
+                        <thead>
+                            <tr>
+                                <th>CGPA Range</th>
+                                <th>Division</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>3.75 - 4.00</td><td>First with Excellence</td></tr>
+                            <tr><td>3.50 - 3.74</td><td>First with Distinction</td></tr>
+                            <tr><td>3.00 - 3.49</td><td>First Division</td></tr>
+                            <tr><td>2.50 - 2.99</td><td>Second Division</td></tr>
+                            <tr><td>2.00 - 2.49</td><td>Pass Division</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="division-info">
+                <p><strong>Important Notes:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>The CGPA of student must remain 2.00 or above throughout the duration of studies.</li>
+                    <li>A student who has not obtained the minimum CGPA by the completion of all semester exams shall be allowed to take betterment examination for lowest grade (up to C grade) to improve grade to make up the minimum CGPA.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Made by <strong>Ismit Guragai</strong> | Purbanchal University GPA Calculator</p>
+        </div>
+
+        <div class="button-group">
+            <button class="print-btn" onclick="window.print()">Print Marksheet</button>
+            <button class="reset-btn" onclick="resetCurrentTab()">Reset All</button>
+        </div>
+    </div>
+
+    <script>
+        let currentTab = 'semester1';
+
+        // Switch between tabs
+        function switchTab(tabId) {
+            currentTab = tabId;
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            
+            // Hide result cards
+            document.getElementById('resultCard1').classList.remove('show');
+            document.getElementById('resultCard2').classList.remove('show');
+        }
+
+        // Update field for print
+        function updateField(input, fieldId) {
+            const field = document.getElementById(fieldId);
+            field.setAttribute('data-value', input.value);
+        }
+
+        // Semester 1 Functions
+        document.querySelectorAll('#semester1Table input').forEach(input => {
+            input.addEventListener('input', function() {
+                calculateSubjectTotal(this.closest('tr'), 'semester1');
+                calculateOverallTotals1();
+                updateGradeSuggestion1();
+            });
+        });
+
+        function calculateSubjectTotal(row, type) {
+            const internalTh = parseFloat(row.querySelector('.internal-th')?.value) || 0;
+            const internalPrac = parseFloat(row.querySelector('.internal-prac')?.value) || 0;
+            const finalTh = parseFloat(row.querySelector('.final-th')?.value) || 0;
+            const finalPrac = parseFloat(row.querySelector('.final-prac')?.value) || 0;
+            
+            const total = internalTh + internalPrac + finalTh + finalPrac;
+            row.querySelector('.subject-total').textContent = total;
+            
+            const index = Array.from(row.parentNode.children).indexOf(row);
+            const grade = getLetterGrade(total, getSubjectTotalMarks(index));
+            row.querySelector('.subject-grade').textContent = grade;
+            
+            return total;
+        }
+
+        function getSubjectTotalMarks(index) {
+            const totals = [100, 125, 125, 150, 125, 100, 50];
+            return totals[index];
+        }
+
+        function calculateOverallTotals1() {
+            const rows = document.querySelectorAll('#semester1Table tbody tr:not(.total-row)');
+            let totalInternalTh = 0, totalInternalPrac = 0, totalFinalTh = 0, totalFinalPrac = 0, grandTotal = 0;
+
+            rows.forEach(row => {
+                totalInternalTh += parseFloat(row.querySelector('.internal-th')?.value) || 0;
+                totalInternalPrac += parseFloat(row.querySelector('.internal-prac')?.value) || 0;
+                totalFinalTh += parseFloat(row.querySelector('.final-th')?.value) || 0;
+                totalFinalPrac += parseFloat(row.querySelector('.final-prac')?.value) || 0;
+                grandTotal += parseFloat(row.querySelector('.subject-total').textContent) || 0;
+            });
+
+            document.getElementById('totalInternalTh1').textContent = totalInternalTh;
+            document.getElementById('totalInternalPrac1').textContent = totalInternalPrac;
+            document.getElementById('totalFinalTh1').textContent = totalFinalTh;
+            document.getElementById('totalFinalPrac1').textContent = totalFinalPrac;
+            document.getElementById('grandTotal1').textContent = grandTotal;
+
+            return grandTotal;
+        }
+
+        function updateGradeSuggestion1() {
+            const rows = document.querySelectorAll('#semester1Table tbody tr:not(.total-row)');
+            let totalPercentage = 0;
+            let subjectCount = 0;
+            
+            rows.forEach((row, index) => {
+                const total = parseFloat(row.querySelector('.subject-total').textContent) || 0;
+                const maxMarks = getSubjectTotalMarks(index);
+                const percentage = (total / maxMarks) * 100;
+                totalPercentage += percentage;
+                subjectCount++;
+            });
+            
+            const avgPercentage = totalPercentage / subjectCount;
+            const predictedGrade = getLetterGrade(avgPercentage, 100);
+            const gradePoint = getGradePoint(avgPercentage);
+            
+            let suggestionText = '';
+            
+            if (avgPercentage >= 90) {
+                suggestionText = ' उत्कृष्ट! तपाईंको Grade <span class="grade-badge grade-A">A (4.00)</span> आउने सम्भावना छ';
+            } else if (avgPercentage >= 80) {
+                suggestionText = ' धेरै राम्रो! तपाईंको Grade <span class="grade-badge grade-A-">A- (3.75)</span> आउने सम्भावना छ';
+            } else if (avgPercentage >= 70) {
+                suggestionText = ' राम्रो! तपाईंको Grade <span class="grade-badge grade-B">B+ (3.50)</span> आउने सम्भावना छ';
+            } else if (avgPercentage >= 60) {
+                suggestionText = ' सन्तोषजनक! तपाईंको Grade <span class="grade-badge grade-B">B (3.00)</span> आउने सम्भावना छ';
+            } else if (avgPercentage >= 50) {
+                suggestionText = ' औसत! तपाईंको Grade <span class="grade-badge grade-B-">C+ (2.50)</span> आउने सम्भावना छ';
+            } else if (avgPercentage >= 40) {
+                suggestionText = ' पास! तपाईंको Grade <span class="grade-badge grade-D">D (1.75)</span> आउने सम्भावना छ';
+            } else {
+                suggestionText = ' सुधार गर्नुहोस्! Grade <span class="grade-badge grade-F">F (0.00)</span> आउने सम्भावना छ';
+            }
+            
+            document.getElementById('suggestion1').innerHTML = '📊 हालसम्मको औसत: ' + avgPercentage.toFixed(1) + '% - ' + suggestionText;
+        }
+
+        function calculateSemester1GPA() {
+            const rows = document.querySelectorAll('#semester1Table tbody tr:not(.total-row)');
+            let totalGradePoints = 0;
+            let totalCredits = 0;
+            let failedSubjects = 0;
+
+            rows.forEach((row, index) => {
+                const internalTh = parseFloat(row.querySelector('.internal-th')?.value) || 0;
+                const internalPrac = parseFloat(row.querySelector('.internal-prac')?.value) || 0;
+                const finalTh = parseFloat(row.querySelector('.final-th')?.value) || 0;
+                const finalPrac = parseFloat(row.querySelector('.final-prac')?.value) || 0;
+                
+                const credit = parseFloat(row.children[3].textContent);
+                const total = internalTh + internalPrac + finalTh + finalPrac;
+                const subjectTotal = getSubjectTotalMarks(index);
+                const percentage = (total / subjectTotal) * 100;
+                
+                if (percentage >= 40) {
+                    const gradePoint = getGradePoint(percentage);
+                    totalGradePoints += gradePoint * credit;
+                } else {
+                    failedSubjects++;
+                }
+                
+                totalCredits += credit;
+            });
+
+            const sgpa = totalGradePoints / totalCredits;
+            const grandTotal = calculateOverallTotals1();
+            const percentage = (grandTotal / 775) * 100;
+
+            // Display results
+            document.getElementById('gpaValue1').textContent = sgpa.toFixed(2);
+            document.getElementById('totalMarks1').textContent = grandTotal;
+            document.getElementById('percentage1').textContent = percentage.toFixed(2) + '%';
+            document.getElementById('division1').textContent = getDivision(sgpa);
+
+            const messageBox = document.getElementById('messageBox1');
+
+            if (failedSubjects === 0 && sgpa >= 2.00) {
+                messageBox.className = 'message-box pass';
+                messageBox.innerHTML = 'Congratulations! You have passed with ' + getDivision(sgpa) + '! 🎉';
+            } else if (failedSubjects === 0 && sgpa < 2.00) {
+                messageBox.className = 'message-box fail';
+                messageBox.innerHTML = 'SGPA (' + sgpa.toFixed(2) + ') is below 2.00. Betterment examination required.';
+            } else {
+                messageBox.className = 'message-box fail';
+                messageBox.innerHTML = 'Failed in ' + failedSubjects + ' subject(s). Better luck next time!';
+            }
+
+            document.getElementById('resultCard1').classList.add('show');
+        }
+
+        // Custom GPA Functions
+        function addSubject() {
+            const tbody = document.getElementById('customTableBody');
+            const rowCount = tbody.children.length;
+            const newRow = document.createElement('tr');
+            
+            newRow.innerHTML = `
+                <td>${rowCount + 1}</td>
+                <td><input type="text" value="Subject ${rowCount + 1}" style="width: 120px;"></td>
+                <td><input type="number" class="credit" min="0" max="5" value="3" style="width: 60px;"></td>
+                <td><input type="number" class="internal-marks" min="0" max="100" value="0" style="width: 70px;"></td>
+                <td><input type="number" class="final-marks" min="0" max="100" value="0" style="width: 70px;"></td>
+                <td class="subject-total">0</td>
+                <td class="subject-grade">-</td>
+                <td><button class="remove-subject" onclick="removeSubject(this)">Remove</button></td>
+            `;
+            
+            // Add event listeners to new inputs
+            newRow.querySelectorAll('input').forEach(input => {
+                input.addEventListener('input', function() {
+                    calculateCustomSubjectTotal(this.closest('tr'));
+                    updateGradeSuggestion2();
+                });
+            });
+            
+            tbody.appendChild(newRow);
+            updateSerialNumbers();
+        }
+
+        function removeSubject(btn) {
+            if (document.querySelectorAll('#customTableBody tr').length > 1) {
+                btn.closest('tr').remove();
+                updateSerialNumbers();
+                updateGradeSuggestion2();
+            } else {
+                alert('At least one subject is required!');
+            }
+        }
+
+        function updateSerialNumbers() {
+            const rows = document.querySelectorAll('#customTableBody tr');
+            rows.forEach((row, index) => {
+                row.children[0].textContent = index + 1;
+            });
+        }
+
+        // Add event listeners for custom inputs
+        document.querySelectorAll('#customTableBody input').forEach(input => {
+            input.addEventListener('input', function() {
+                calculateCustomSubjectTotal(this.closest('tr'));
+                updateGradeSuggestion2();
+            });
+        });
+
+        function calculateCustomSubjectTotal(row) {
+            const internal = parseFloat(row.querySelector('.internal-marks')?.value) || 0;
+            const final = parseFloat(row.querySelector('.final-marks')?.value) || 0;
+            
+            const total = internal + final;
+            row.querySelector('.subject-total').textContent = total;
+            
+            const maxMarks = 200;
+            const grade = getLetterGrade(total, maxMarks);
+            row.querySelector('.subject-grade').textContent = grade;
+            
+            return total;
+        }
+
+        function updateGradeSuggestion2() {
+            const rows = document.querySelectorAll('#customTableBody tr');
+            let totalPercentage = 0;
+            let subjectCount = 0;
+            
+            rows.forEach(row => {
+                const total = parseFloat(row.querySelector('.subject-total').textContent) || 0;
+                const percentage = (total / 200) * 100;
+                totalPercentage += percentage;
+                subjectCount++;
+            });
+            
+            const avgPercentage = totalPercentage / subjectCount;
+            
+            let suggestionText = '';
+            
+            if (avgPercentage >= 90) {
+                suggestionText = ' उत्कृष्ट! तपाईंको Grade <span class="grade-badge grade-A">A (4.00)</span> आउने सम्भावना छ';
+            } else if (avgPercentage >= 80) {
+                suggestionText = ' धेरै राम्रो! तपाईंको Grade <span class="grade-badge grade-A-">A- (3.75)</span> आउने सम्भावना छ';
+            } else if (avgPercentage >= 70) {
+                suggestionText = ' राम्रो! तपाईंको Grade <span class="grade-badge grade-B">B+ (3.50)</span> आउने सम्भावना छ';
+            } else if (avgPercentage >= 60) {
+                suggestionText = ' सन्तोषजनक! तपाईंको Grade <span class="grade-badge grade-B">B (3.00)</span> आउने सम्भावना छ';
+            } else if (avgPercentage >= 50) {
+                suggestionText = ' औसत! तपाईंको Grade <span class="grade-badge grade-B-">C+ (2.50)</span> आउने सम्भावना छ';
+            } else if (avgPercentage >= 40) {
+                suggestionText = ' पास! तपाईंको Grade <span class="grade-badge grade-D">D (1.75)</span> आउने सम्भावना छ';
+            } else {
+                suggestionText = ' सुधार गर्नुहोस्! Grade <span class="grade-badge grade-F">F (0.00)</span> आउने सम्भावना छ';
+            }
+            
+            document.getElementById('suggestion2').innerHTML = '📊 हालसम्मको औसत: ' + avgPercentage.toFixed(1) + '% - ' + suggestionText;
+        }
+
+        function calculateCustomGPA() {
+            const rows = document.querySelectorAll('#customTableBody tr');
+            let totalGradePoints = 0;
+            let totalCredits = 0;
+            let totalMarks = 0;
+            let maxPossibleMarks = 0;
+            let failedSubjects = 0;
+
+            rows.forEach(row => {
+                const credit = parseFloat(row.querySelector('.credit')?.value) || 0;
+                const internal = parseFloat(row.querySelector('.internal-marks')?.value) || 0;
+                const final = parseFloat(row.querySelector('.final-marks')?.value) || 0;
+                
+                const total = internal + final;
+                const percentage = (total / 200) * 100;
+                
+                if (percentage >= 40) {
+                    const gradePoint = getGradePoint(percentage);
+                    totalGradePoints += gradePoint * credit;
+                } else {
+                    failedSubjects++;
+                }
+                
+                totalCredits += credit;
+                totalMarks += total;
+                maxPossibleMarks += 200;
+            });
+
+            const gpa = totalGradePoints / totalCredits;
+            const percentage = (totalMarks / maxPossibleMarks) * 100;
+
+            // Display results
+            document.getElementById('gpaValue2').textContent = gpa.toFixed(2);
+            document.getElementById('totalMarks2').textContent = totalMarks + '/' + maxPossibleMarks;
+            document.getElementById('percentage2').textContent = percentage.toFixed(2) + '%';
+            document.getElementById('division2').textContent = getDivision(gpa);
+
+            const messageBox = document.getElementById('messageBox2');
+
+            if (failedSubjects === 0 && gpa >= 2.00) {
+                messageBox.className = 'message-box pass';
+                messageBox.innerHTML = ' Congratulations! GPA: ' + gpa.toFixed(2) + ' (' + getDivision(gpa) + ') 🎉';
+            } else if (failedSubjects === 0 && gpa < 2.00) {
+                messageBox.className = 'message-box fail';
+                messageBox.innerHTML = ' GPA (' + gpa.toFixed(2) + ') is below 2.00.';
+            } else {
+                messageBox.className = 'message-box fail';
+                messageBox.innerHTML = ' Failed in ' + failedSubjects + ' subject(s).';
+            }
+
+            document.getElementById('resultCard2').classList.add('show');
+        }
+
+        // Common Functions
+        function getLetterGrade(obtained, total) {
+            const percentage = (obtained / total) * 100;
+            
+            if (percentage >= 90) return 'A';
+            else if (percentage >= 80) return 'A-';
+            else if (percentage >= 70) return 'B+';
+            else if (percentage >= 60) return 'B';
+            else if (percentage >= 50) return 'C+';
+            else if (percentage >= 40) return 'D';
+            else return 'F';
+        }
+
+        function getGradePoint(percentage) {
+            if (percentage >= 90) return 4.00;
+            else if (percentage >= 80) return 3.75;
+            else if (percentage >= 70) return 3.50;
+            else if (percentage >= 60) return 3.00;
+            else if (percentage >= 50) return 2.50;
+            else if (percentage >= 40) return 1.75;
+            else return 0.00;
+        }
+
+        function getDivision(cgpa) {
+            if (cgpa >= 3.75) return 'First with Excellence';
+            else if (cgpa >= 3.50) return 'First with Distinction';
+            else if (cgpa >= 3.00) return 'First Division';
+            else if (cgpa >= 2.50) return 'Second Division';
+            else if (cgpa >= 2.00) return 'Pass Division';
+            else return 'Fail';
+        }
+
+        function resetCurrentTab() {
+            if (currentTab === 'semester1') {
+                document.querySelectorAll('#semester1Table input').forEach(input => {
+                    input.value = 0;
+                });
+                document.querySelectorAll('#semester1Table .subject-total').forEach(cell => {
+                    cell.textContent = '0';
+                });
+                document.querySelectorAll('#semester1Table .subject-grade').forEach(cell => {
+                    cell.textContent = '-';
+                });
+                calculateOverallTotals1();
+                document.getElementById('resultCard1').classList.remove('show');
+                document.getElementById('suggestion1').innerHTML = '💡 Marks हाल्दै जानुहोस्, Grade स्वतः देखिनेछ';
+                
+                // Clear student info
+                document.getElementById('studentName1').value = '';
+                document.getElementById('regNo1').value = '';
+                document.getElementById('dob1').value = '';
+            } else {
+                // Reset custom tab to default 2 subjects
+                const tbody = document.getElementById('customTableBody');
+                tbody.innerHTML = `
+                    <tr>
+                        <td>1</td>
+                        <td><input type="text" value="Subject 1" style="width: 120px;"></td>
+                        <td><input type="number" class="credit" min="0" max="5" value="3" style="width: 60px;"></td>
+                        <td><input type="number" class="internal-marks" min="0" max="100" value="0" style="width: 70px;"></td>
+                        <td><input type="number" class="final-marks" min="0" max="100" value="0" style="width: 70px;"></td>
+                        <td class="subject-total">0</td>
+                        <td class="subject-grade">-</td>
+                        <td><button class="remove-subject" onclick="removeSubject(this)">Remove</button></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><input type="text" value="Subject 2" style="width: 120px;"></td>
+                        <td><input type="number" class="credit" min="0" max="5" value="3" style="width: 60px;"></td>
+                        <td><input type="number" class="internal-marks" min="0" max="100" value="0" style="width: 70px;"></td>
+                        <td><input type="number" class="final-marks" min="0" max="100" value="0" style="width: 70px;"></td>
+                        <td class="subject-total">0</td>
+                        <td class="subject-grade">-</td>
+                        <td><button class="remove-subject" onclick="removeSubject(this)">Remove</button></td>
+                    </tr>
+                `;
+                
+                // Re-add event listeners
+                document.querySelectorAll('#customTableBody input').forEach(input => {
+                    input.addEventListener('input', function() {
+                        calculateCustomSubjectTotal(this.closest('tr'));
+                        updateGradeSuggestion2();
+                    });
+                });
+                
+                document.getElementById('resultCard2').classList.remove('show');
+                document.getElementById('suggestion2').innerHTML = '💡 Marks हाल्दै जानुहोस्, Grade स्वतः देखिनेछ';
+                
+                // Clear student info
+                document.getElementById('studentName2').value = '';
+                document.getElementById('regNo2').value = '';
+                document.getElementById('semesterName').value = '';
+            }
+        }
+
+        // Initialize totals and suggestions
+        calculateOverallTotals1();
+        updateGradeSuggestion1();
+        updateGradeSuggestion2();
+    </script>
+</body>
+</html>
